@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Мультимедиа: билеты</title>
-<meta name="claude:search" content="Тренажёр для подготовки к экзамену по программированию в мультимедийных средах. 66 коротких ответов на теорию, каркасы кода для 33 практических заданий, случайный билет и отметки выученного. Голубая шапка, карточки вопросов. Шпаргалка, флешкарты, exam trainer.">
+<meta name="claude:search" content="Тренажёр для подготовки к экзамену по программированию в мультимедийных средах. 66 коротких ответов на теорию, каркасы кода для 33 практических заданий, тренировка по теории, случайный билет и отметки выученного. Голубая шапка, карточки вопросов. Шпаргалка, флешкарты, exam trainer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#15486b);--on:light-dark(#10223a,#fff);--soft:light-dark(#e9f5fc,#13263b);--line:light-dark(#b9d3e3,#2c4660);--hot:#ff7a1a}
@@ -32,17 +32,19 @@ pre{overflow:auto;max-height:480px;background:var(--soft);padding:14px;border-ra
 li{margin:6px 0}.text{max-width:70ch}[hidden]{display:none!important}
 </style></head><body>
 <header><h1>50 баллов: план и билеты</h1>
-<p>В билете три вопроса: лёгкий, средний и практика. Уверенная теория даёт около 35 баллов, поэтому на практике хватит 15.</p>
-<div class="sum"><div>Лёгкий<i><b style="width:75%"></b></i>15 из 20</div><div>Средний<i><b style="width:67%"></b></i>20 из 30</div><div>Практика<i><b style="width:30%"></b></i>15 из 50</div></div></header>
-<nav id="nav"><a href="#plan">План</a><a href="#easy">Лёгкие</a><a href="#medium">Средние</a><a href="#practice">Практика</a><a href="#ticket">Случайный билет</a></nav>
+<p>В билете три вопроса: лёгкий, средний и практика. Главный упор на теорию: с неё берём около 41 балла. За код нужно ещё хотя бы 9–10, поэтому совсем пустым его не оставляй.</p>
+<div class="sum"><div>Лёгкий<i><b style="width:85%"></b></i>17 из 20</div><div>Средний<i><b style="width:80%"></b></i>24 из 30</div><div>Практика<i><b style="width:20%"></b></i>10 из 50</div></div></header>
+<nav id="nav"><a href="#plan">План</a><a href="#easy">Лёгкие</a><a href="#medium">Средние</a><a href="#practice">Практика</a><a href="#ticket">Тренировка</a></nav>
 <main>
 <section id="s-plan" class="text">
 <h2>В каком порядке учить</h2>
-<ol><li><b>Лёгкие, 33 вопроса.</b> По 11 в день. Сначала вслух скажи первую фразу ответа, потом добавь 2–3 пункта и пример.</li>
-<li><b>Средние, 33 вопроса.</b> Запоминай шаги по порядку: «сначала, потом, в конце». За механизм и сравнение дают больше всего баллов.</li>
-<li><b>Практика, группа А, 10 заданий.</b> Выучи каркас и напиши его по памяти на листе или в блокноте, без запуска.</li>
-<li><b>Практика, группы Б и В.</b> Запомни порядок частей и главную формулу. Каркас прочитай 2–3 раза.</li>
-<li><b>Последний день.</b> Тяни случайные билеты: теорию вслух, код письменно.</li></ol>
+<ol><li><b>Лёгкие, 33 вопроса.</b> По 11 в день. Учи первую фразу, 3 пункта и пример.</li>
+<li><b>Средние, 33 вопроса.</b> По 8–11 в день. Учи первую фразу, шаги по порядку и одно ограничение или сравнение.</li>
+<li><b>Каждый день 1–2 каркаса кода</b> из группы А. Пиши по памяти на бумаге, 15–20 минут хватит.</li>
+<li><b>Повторение.</b> На вкладке «Тренировка» бери 5 вопросов по теории утром и вечером. Нажимай «Знаю», только если ответил без подсказки.</li>
+<li><b>Последний день.</b> Случайные билеты целиком и главные формулы групп Б и В.</li></ol>
+<h2>Как отвечать на теорию</h2>
+<ol><li><b>Определение:</b> одна фраза, что это такое.</li><li><b>Как работает:</b> 3–5 пунктов или шагов.</li><li><b>Сравнение:</b> плюсы, минусы, чем отличается от похожего.</li><li><b>Пример:</b> формат, программа, расчёт или формула. За него часто добавляют баллы.</li></ol>
 <h2>Как писать код, если его никто не запускает</h2>
 <p>Учитель читает код глазами. Ему важно увидеть, что ты понимаешь порядок действий.</p>
 <ol><li>Сначала напиши план комментариями: «1. взять картинку, 2. сделать серой, 3. посчитать гистограмму».</li>
@@ -85,7 +87,7 @@ while True:
     if cv2.waitKey(1) == 27: break</pre>
 </section>
 <section id="s-list" hidden><div class="tools"><input type="search" id="q" placeholder="Поиск по вопросам и ответам" aria-label="Поиск"><button id="left" aria-pressed="false">Только невыученные</button><button id="open">Раскрыть все</button></div><p id="info"></p><div id="list"></div></section>
-<section id="s-ticket" hidden><div class="tools"><button class="go" id="new">Другой билет</button></div><p>Сначала ответь вслух, потом открой карточку и сравни.</p><div id="tk"></div></section>
+<section id="s-ticket" hidden><div class="tools"><button class="go" id="five">5 вопросов по теории</button><button id="new">Полный билет</button></div><p id="tinfo">Сначала ответь сам, потом открой карточку и сравни.</p><div id="tk"></div></section>
 </main>
 <script>
 {
@@ -100,13 +102,16 @@ let ix=a.map((_,i)=>i).filter(i=>(!only||!known[view+(i+1)])&&(!q||JSON.stringif
 if(view=='practice')ix.sort((x,y)=>a[x].g.localeCompare(a[y].g)||x-y);
 $('info').textContent=`Выучено ${a.filter((_,i)=>known[view+(i+1)]).length} из ${a.length}. Показано ${ix.length}.`;
 $('list').innerHTML=ix.map(i=>card(view,i)).join('');$('open').textContent='Раскрыть все'};
-const draw=()=>{ticket=['easy','medium','practice'].map(k=>[k,Math.floor(Math.random()*D[k].length)]);showT()};
+const draw=()=>{$('tinfo').textContent='Полный билет. Теорию скажи или напиши, код набросай на бумаге.';ticket=['easy','medium','practice'].map(k=>[k,Math.floor(Math.random()*D[k].length)]);showT()};
+const five=()=>{let a=['easy','medium'].flatMap(k=>D[k].map((_,i)=>[k,i])).filter(([k,i])=>!known[k+(i+1)]);
+$('tinfo').textContent=a.length?`Осталось выучить по теории: ${a.length}. Сначала ответь сам, потом открой карточку и сравни.`:'Вся теория отмечена как выученная. Повторяй по полным билетам.';
+ticket=[];while(a.length&&ticket.length<5)ticket.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);showT()};
 const showT=()=>{$('tk').innerHTML=ticket.map(([k,i])=>card(k,i,{easy:'Лёгкий, до 20 баллов',medium:'Средний, до 30 баллов',practice:'Практика, до 50 баллов'}[k])).join('')};
 const route=()=>{const h=location.hash.slice(1);view=['easy','medium','practice','ticket'].includes(h)?h:'plan';
 $('s-plan').hidden=view!='plan';$('s-ticket').hidden=view!='ticket';$('s-list').hidden=!D[view];
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+view));
-if(D[view])list();if(view=='ticket'&&!ticket)draw()};
-addEventListener('hashchange',route);$('q').oninput=list;$('new').onclick=draw;
+if(D[view])list();if(view=='ticket'&&!ticket)five()};
+addEventListener('hashchange',route);$('q').oninput=list;$('new').onclick=draw;$('five').onclick=five;
 $('left').onclick=()=>{only=!only;$('left').setAttribute('aria-pressed',only);$('left').textContent=only?'Показать все':'Только невыученные';list()};
 $('open').onclick=()=>{const c=[...document.querySelectorAll('#list .card')],o=c.some(x=>!x.open);c.forEach(x=>x.open=o);$('open').textContent=o?'Свернуть все':'Раскрыть все'};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
