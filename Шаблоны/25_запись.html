@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<select id="source"><option value="screen">Экран</option><option value="camera">Камера</option></select>
+<button id="start">Запись</button>
+<button id="pause" disabled>Пауза</button>
+<button id="stop" disabled>Стоп</button>
+<a id="link"></a><br>
+<video id="v" width="640" controls></video>
+<script>
+const $ = id => document.getElementById(id);
+let recorder, stream, chunks;
+
+$('start').onclick = async () => {
+  try {
+    if ($('source').value === 'screen')
+      stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    else
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+  } catch (err) {
+    alert('Нет доступа: ' + err.name);
+    return;
+  }
+  $('v').src = '';
+  $('v').srcObject = stream;           // живой предпросмотр
+  $('v').muted = true;
+  $('v').play();
+
+  chunks = [];
+  recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  recorder.ondataavailable = e => chunks.push(e.data);   // приходят куски записи
+  recorder.onstop = finish;
+  recorder.start(1000);                // кусок каждую секунду
+  // пользователь сам закрыл показ экрана
+  stream.getVideoTracks()[0].onended = stop;
+  buttons(true);
+};
+
+$('pause').onclick = () => {
+  if (recorder.state === 'recording') { recorder.pause(); $('pause').textContent = 'Дальше'; }
+  else { recorder.resume(); $('pause').textContent = 'Пауза'; }
+};
+$('stop').onclick = stop;
+
+function stop() {
+  if (recorder.state !== 'inactive') recorder.stop();
+  stream.getTracks().forEach(t => t.stop());             // выключаем камеру
+}
+function finish() {
+  const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+  $('v').srcObject = null;
+  $('v').src = url;
+  $('v').muted = false;
+  $('link').href = url;
+  $('link').download = 'record.webm';
+  $('link').textContent = 'Скачать';
+  buttons(false);
+}
+function buttons(recording) {
+  $('start').disabled = recording;
+  $('pause').disabled = $('stop').disabled = !recording;
+  $('pause').textContent = 'Пауза';
+}
+</script>

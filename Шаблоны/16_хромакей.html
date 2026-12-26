@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<button id="start">Включить камеру</button>
+Порог <input type="range" id="limit" min="0" max="150" value="40">
+Сглаживание <input type="range" id="soft" min="1" max="100" value="30"><br>
+<video id="v" autoplay muted playsinline style="display:none"></video>
+<canvas id="c" width="640" height="480"></canvas>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('c');
+// новый фон задаём стилем canvas, он виден сквозь прозрачные пиксели
+canvas.style.background = 'linear-gradient(skyblue, orange)';
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+$('start').onclick = async () => {
+  try {
+    $('v').srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+    $('start').disabled = true;
+    requestAnimationFrame(loop);
+  } catch (err) {
+    alert('Нет доступа к камере');
+  }
+};
+
+function loop() {
+  ctx.clearRect(0, 0, 640, 480);
+  ctx.drawImage($('v'), 0, 0, 640, 480);
+  const frame = ctx.getImageData(0, 0, 640, 480);
+  const d = frame.data;                 // R, G, B, A, R, G, B, A ...
+  const limit = Number($('limit').value), soft = Number($('soft').value);
+
+  for (let i = 0; i < d.length; i += 4) {
+    // насколько зелёный больше остальных
+    const green = d[i + 1] - Math.max(d[i], d[i + 2]);
+    if (green > limit) {
+      // чем зеленее, тем прозрачнее: плавный край
+      const k = Math.min((green - limit) / soft, 1);
+      d[i + 3] = 255 * (1 - k);
+    }
+  }
+  ctx.putImageData(frame, 0, 0);
+  requestAnimationFrame(loop);
+}
+</script>

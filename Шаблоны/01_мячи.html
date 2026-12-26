@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<canvas id="c" width="800" height="500" style="border:1px solid black"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+const G = 900;        // гравитация, пикселей/с²
+const BOUNCE = 0.8;   // доля скорости после отскока (затухание)
+
+// создаём 6 мячей со случайной скоростью
+const balls = [];
+for (let i = 0; i < 6; i++) {
+  balls.push({
+    x: 80 + i * 120, y: 60, r: 15 + i * 3,
+    vx: Math.random() * 300 - 150, vy: 0,
+    color: 'hsl(' + i * 60 + ', 80%, 50%)'
+  });
+}
+
+function update(dt) {
+  for (const b of balls) {
+    b.vy += G * dt;       // скорость меняется от гравитации
+    b.x += b.vx * dt;     // путь = скорость * время
+    b.y += b.vy * dt;
+    // пол
+    if (b.y + b.r > canvas.height) {
+      b.y = canvas.height - b.r;
+      b.vy = -b.vy * BOUNCE;
+    }
+    // стены
+    if (b.x - b.r < 0) { b.x = b.r; b.vx = -b.vx * BOUNCE; }
+    if (b.x + b.r > canvas.width) { b.x = canvas.width - b.r; b.vx = -b.vx * BOUNCE; }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const b of balls) {
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = b.color;
+    ctx.fill();
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  // dt - секунды с прошлого кадра; ограничиваем, если вкладка была свёрнута
+  const dt = Math.min(Math.max(now - last, 0) / 1000, 0.05);
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>

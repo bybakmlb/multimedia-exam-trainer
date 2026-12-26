@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<input type="file" id="file" accept="audio/*">
+<button id="mic">Микрофон</button><br>
+<audio id="a" controls></audio><br>
+<canvas id="c" width="800" height="400"></canvas>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d');
+let audio, analyser, freq, wave, fileSource, micSource;
+
+function start() {              // звук можно включать только после клика
+  if (audio) { audio.resume(); return; }
+  audio = new AudioContext();
+  analyser = audio.createAnalyser();
+  analyser.fftSize = 2048;      // размер окна БПФ, столбцов будет вдвое меньше
+  freq = new Uint8Array(analyser.frequencyBinCount);
+  wave = new Uint8Array(analyser.fftSize);
+  draw();
+}
+
+$('file').onchange = e => {
+  if (!e.target.files[0]) return;
+  start();
+  if (micSource) micSource.disconnect();
+  if (!fileSource) {
+    fileSource = audio.createMediaElementSource($('a'));
+    fileSource.connect(audio.destination);     // чтобы было слышно
+  }
+  fileSource.connect(analyser);
+  $('a').src = URL.createObjectURL(e.target.files[0]);
+  $('a').play();
+};
+
+$('mic').onclick = async () => {
+  start();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    $('a').pause();
+    if (micSource) micSource.disconnect();
+    micSource = audio.createMediaStreamSource(stream);
+    micSource.connect(analyser);               // в колонки не выводим, иначе свист
+  } catch (err) {
+    alert('Нет доступа к микрофону');
+  }
+};
+
+function draw() {
+  requestAnimationFrame(draw);
+  ctx.fillStyle = 'black';
+  ctx.fillRect(0, 0, 800, 400);
+
+  // верх: спектр столбцами
+  analyser.getByteFrequencyData(freq);
+  ctx.fillStyle = 'lime';
+  for (let i = 0; i < 100; i++) {
+    const h = freq[i * 4] / 255 * 190;
+    ctx.fillRect(i * 8, 200 - h, 6, h);
+  }
+
+  // низ: осциллограмма, 128 - это тишина
+  analyser.getByteTimeDomainData(wave);
+  ctx.strokeStyle = 'cyan';
+  ctx.beginPath();
+  for (let i = 0; i < wave.length; i++) {
+    ctx.lineTo(i / wave.length * 800, 300 + (wave[i] - 128) / 128 * 95);
+  }
+  ctx.stroke();
+}
+</script>
